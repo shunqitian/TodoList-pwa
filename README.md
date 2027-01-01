@@ -1,5 +1,30 @@
-# My To-Do List App
+# 随身待办（中文离线 PWA）
 
-Welcome to my *To-do list webpage*. A clean, responsive Progressive Web Application that helps users stay organized by adding, editing, deleting, and marking tasks as completed. Built with HTML, CSS, and JavaScript, the app supports offline access and can be installed on desktop or mobile devices for a native-like experience.
+一个可添加到 iPhone 主屏幕、离线可用的中文待办清单。纯静态页面，无需账号、无需后端，数据只保存在本机浏览器。
 
-🔗 *To-Do App:* [View Here](https://princekyei.github.io/TodoList-pwa/)  
+## 在 iPhone 上使用
+
+1. 用 Safari 打开部署后的网址。
+2. 点底部「分享」按钮 →「添加到主屏幕」。
+3. 回到桌面，点新出现的「随身待办」图标即可全屏使用；没网也能打开。
+
+## 功能
+
+- 新增、编辑、删除任务，标记完成 / 取消完成
+- 本地保存，刷新或重开页面任务不丢
+- 实时统计：全部 / 进行中 / 已完成 / 今日新增
+- 离线可用，适配 iPhone 刘海与底部安全区
+
+## 本地运行
+
+在项目目录启动任意静态文件服务，例如：
+
+```bash
+python -m http.server 8000
+```
+
+然后浏览器打开 `http://localhost:8000/`。
+
+## 来源与许可
+
+基于 [PrinceKyei/TodoList-pwa](https://github.com/PrinceKyei/TodoList-pwa) 改造，遵循原项目 MIT 许可（见 `LICENSE`）。

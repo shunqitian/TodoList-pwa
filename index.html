@@ -1,54 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To-Do List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0a3d62">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="随身待办">
+    <title>随身待办</title>
 
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="icon-192.png" type="image/png">
-    <link rel="apple-touch-icon" href="icon-512.png">
+    <link rel="apple-touch-icon" href="icon-180.png">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <main class="app">
+        <header class="app-header">
+            <h1>随身待办</h1>
+            <p class="subtitle">离线可用 · 数据只保存在这台设备上</p>
+        </header>
 
-    <!-- Summary boxes -->
-    <section class="summary">
-        <div class="box today">
-            <span class="count" id="today-count">0</span>
-            <p>Today</p>
-        </div>
-        <div class="box scheduled">
-            <span class="count" id="scheduled-count">0</span>
-            <p>Upcoming</p>
-        </div>
-        <div class="box all">
-            <span class="count" id="all-count">0</span>
-            <p>All Tasks</p>
-        </div>
-        <div class="box completed">
-            <span class="count" id="completed-count">0</span>
-            <p>Done</p>
-        </div>
-    </section>
+        <section class="summary" aria-label="任务统计">
+            <div class="box total"><span class="count" id="total-count">0</span><p>全部</p></div>
+            <div class="box active"><span class="count" id="active-count">0</span><p>进行中</p></div>
+            <div class="box done"><span class="count" id="done-count">0</span><p>已完成</p></div>
+            <div class="box today"><span class="count" id="today-count">0</span><p>今日新增</p></div>
+        </section>
 
-    <!-- My Lists -->
-    <section class="lists">
-        <h2>My Lists</h2>
-        <ul id="task-list"></ul>
-        <div class="add-task">
-            <input type="text" id="task-input" placeholder="Add to List…">
-            <button id="add-btn">Add</button>
-        </div>
-    </section>
+        <section class="lists">
+            <h2>我的清单</h2>
+            <ul id="task-list"></ul>
+            <p id="empty-tip" class="empty-tip" hidden>还没有任务，在下面写一条吧。</p>
+            <form class="add-task" id="add-form">
+                <input type="text" id="task-input" maxlength="200" placeholder="输入要做的事…" autocomplete="off" aria-label="新任务">
+                <button type="submit" id="add-btn">添加</button>
+            </form>
+            <p id="storage-tip" class="storage-tip" hidden>当前浏览器不允许保存数据，关闭页面后任务会丢失。</p>
+        </section>
+    </main>
 
     <script src="script.js"></script>
     <script>
         if ("serviceWorker" in navigator) {
-            navigator.serviceWorker.register("service-worker.js");
-
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+            });
         }
     </script>
 </body>
